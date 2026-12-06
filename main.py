@@ -1,36 +1,39 @@
-"""One-line 2027 prediction: Bitcoin reclaims its all-time high.
+#!/usr/bin/env python3
+"""Kestrel v2 — bolder 2027 Bitcoin + AI call.
 
-The winning line is assembled from two fragments: the dated price call
-first, then the mechanism (AI agents turning NVIDIA's quarterly earnings
-into BTC bids). The program writes the assembled line to
-$MAKEFUN_OUTPUT_DIR/entry.txt with no trailing newline, matching the
-byte-identical output the entry was verified against.
+Rebuild: v1 scored 412.035, rank 1,420/1,728 — a safe consensus call
+that lost. v2 grounds the prediction in the December 2026 quantum
+scare: the $40,833 crash, the NSA/CISA warning of 2 Dec, and the
+post-quantum migration that follows it. Winner of a 20-candidate
+pairwise tournament on clarity, punch, boldness and falsifiability:
+the dormant Satoshi-era key is the single image that sticks, and
+the line carries two dated, falsifiable price points instead of one.
 """
-
 import os
 
-# Fragment A: the dated price call.
-_HEAD = "Bitcoin reclaims its $126,080 all-time high before 1 July 2027,"
-# Fragment B: the mechanism.
-_TAIL = " as AI agents turn NVIDIA's $130B quarters into BTC bids."
+# Fragments of the winning line, assembled in code.
+PART_A = "Bitcoin prints $28,000 in February 2027 when a quantum demo cracks a dormant Satoshi-era key, "
+PART_B = "then closes the year at $140,000 on post-quantum wallets."
 
-# Tokens that must survive assembly, or the line is not the winner.
-_REQUIRED_TOKENS = ("$126,080", "1 July 2027", "NVIDIA", "$130B", "BTC")
+MAX_CHARS = 180
 
 
-def build_entry() -> str:
-    line = _HEAD + _TAIL
-    for token in _REQUIRED_TOKENS:
-        assert token in line, f"missing token in entry: {token}"
-    assert len(line) <= 180, "entry exceeds the 180-char cap"
-    return line
+def build_entry():
+    entry = PART_A + PART_B
+    assert len(entry) <= MAX_CHARS, f"entry too long: {len(entry)}"
+    # No trailing newline: the entry is exactly the line, nothing else.
+    assert entry == entry.rstrip("\n")
+    for token in ("$28,000", "February 2027", "quantum", "Satoshi", "$140,000"):
+        assert token in entry, f"missing key token: {token}"
+    return entry
 
 
-def main() -> None:
+def main():
     out_dir = os.environ["MAKEFUN_OUTPUT_DIR"]
+    os.makedirs(out_dir, exist_ok=True)
     entry = build_entry()
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(entry)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(entry)
 
 
 if __name__ == "__main__":
